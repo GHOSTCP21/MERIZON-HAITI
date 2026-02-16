@@ -1,0 +1,16 @@
+<aside class="w-64 bg-gray-800 border-r border-gray-700">
+    <div class="p-6">
+        <h1 class="text-2xl font-bold text-blue-400">MERIZON HUB</h1>
+    </div>
+    <nav class="mt-6">
+        <a href="/dashboard" class="block py-2 px-6 {% if request.url.path == '/dashboard' %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Dashboard</a>
+        <a href="/projets" class="block py-2 px-6 {% if request.url.path.startswith('/projets') %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Projets</a>
+        <a href="/fichiers" class="block py-2 px-6 {% if request.url.path.startswith('/fichiers') %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Fichiers</a>
+        <a href="/chat" class="block py-2 px-6 {% if request.url.path == '/chat' %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Chat</a>
+        <a href="/notifications" class="block py-2 px-6 {% if request.url.path == '/notifications' %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Notifications</a>
+        {% if user.role == 'admin' %}
+        <a href="/admin" class="block py-2 px-6 {% if request.url.path == '/admin' %}bg-gray-700 text-white border-l-4 border-blue-500{% else %}text-gray-300 hover:bg-gray-700 hover:text-white{% endif %} transition">Administration</a>
+        {% endif %}
+        <a href="/logout" class="block py-2 px-6 text-gray-300 hover:bg-gray-700 hover:text-white transition">Déconnexion</a>
+    </nav>
+</aside>

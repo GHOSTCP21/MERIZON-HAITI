@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERIZON HUB - {% block title %}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+    <div class="flex min-h-screen">
+        {% if user %}
+            {% include "sidebar.html" %}
+            <main class="flex-1 p-8">
+        {% else %}
+            <main class="flex-1">
+        {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<h2 class="text-3xl font-bold mb-8">Notifications</h2>
+<div class="space-y-4">
+    {% for notif in notifications %}
+    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 {% if not notif.lu %}border-l-4 border-blue-500{% endif %}">
+        <p>{{ notif.message }}</p>
+        <p class="text-sm text-gray-400">{{ notif.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+        {% if not notif.lu %}
+        <button onclick="markRead({{ notif.id }})" class="mt-2 text-xs bg-blue-600 px-2 py-1 rounded">Marquer comme lu</button>
+        {% endif %}
+    </div>
+    {% else %}
+    <p class="text-gray-400">Aucune notification.</p>
+    {% endfor %}
+</div>
+
+<script>
+function markRead(id) {
+    fetch('/notifications/mark-read/' + id, { method: 'POST' })
+    .then(response => {
+        if (response.ok) location.reload();
+    });
+}
+</script>
+{% endblock %}

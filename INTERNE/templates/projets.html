@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projets{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <h2 class="text-3xl font-bold">Projets</h2>
+    <a href="/projets/creer" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">Nouveau projet</a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for projet in projets %}
+    <a href="/projets/{{ projet.id }}" class="block bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-blue-500 transition">
+        <h3 class="text-xl font-semibold mb-2">{{ projet.nom }}</h3>
+        <p class="text-gray-400">{{ projet.description or "Aucune description" }}</p>
+        <p class="text-sm text-gray-500 mt-4">Créé le {{ projet.date_creation.strftime('%d/%m/%Y') }}</p>
+    </a>
+    {% else %}
+    <p class="text-gray-400 col-span-full">Aucun projet pour l'instant.</p>
+    {% endfor %}
+</div>
+{% endblock %}

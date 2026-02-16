@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIZON MEDIA</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container header-container">
+      <div class="logo">MERIZON MEDIA</div>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#actualites">Actualités</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#opinion">Opinion</a></li>
+          <li><a href="#communaute">Communauté</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="/MERIZON-HAITI/index.html" class="btn-haiti">MERIZON‑HAÏTI <i class="fas fa-globe"></i></a>
+        <button id="theme-toggle" aria-label="Changer le mode"><i class="fas fa-moon"></i></button>
+        <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section avec slider -->
+    <section id="accueil" class="hero">
+      <div class="slider-container">
+        <div class="slide active" style="background-image: url('images/dissident-activists-film-blackmail-video.jpg');">
+          <div class="slide-content">
+            <h1>L'information autrement</h1>
+            <p>Découvrez les récits qui façonnent notre génération</p>
+            <a href="#" class="btn">Lire maintenant</a>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('images/hacker-arriving-secret-base-with-laptop-ready-start-programming-viruses.jpg');">
+          <div class="slide-content">
+            <h1>Au cœur de l'actualité</h1>
+            <p>Analyses, enquêtes, opinions</p>
+            <a href="#" class="btn">Explorer</a>
+          </div>
+        </div>
+        <button class="slider-prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-next"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-dots"></div>
+      </div>
+    </section>
+
+    <!-- Articles à la une -->
+    <section id="articles" class="section">
+      <div class="container">
+        <h2 class="section-title">Articles à la une</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <img src="images/online-security-dark-background-3d-illustration.jpg" alt="Article 1">
+            <div class="card-content">
+              <span class="badge">Technologie</span>
+              <h3>L'IA révolutionne le journalisme</h3>
+              <p>Comment les rédactions s'adaptent aux nouveaux outils.</p>
+              <a href="#" class="read-more">Lire plus →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/script-running-computer-secret-base-operations-used-by-hacker.jpg" alt="Article 2">
+            <div class="card-content">
+              <span class="badge">Société</span>
+              <h3>Jeunesse et engagement citoyen</h3>
+              <p>Les nouvelles formes de militantisme.</p>
+              <a href="#" class="read-more">Lire plus →</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://via.placeholder.com/400x250/f1c40f/2c3e50?text=Opinion" alt="Article 3">
+            <div class="card-content">
+              <span class="badge">Opinion</span>
+              <h3>Pour un média indépendant</h3>
+              <p>Notre manifeste pour une information libre.</p>
+              <a href="#" class="read-more">Lire plus →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actualités (format blog) -->
+    <section id="actualites" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">Dernières actualités</h2>
+        <div class="news-list">
+          <div class="news-item">
+            <span class="news-date">12 mars 2025</span>
+            <h3><a href="#">Ouverture d'un nouveau studio média</a></h3>
+            <span class="news-category">Média</span>
+          </div>
+          <div class="news-item">
+            <span class="news-date">10 mars 2025</span>
+            <h3><a href="#">Rencontre avec la communauté</a></h3>
+            <span class="news-category">Événement</span>
+          </div>
+          <div class="news-item">
+            <span class="news-date">8 mars 2025</span>
+            <h3><a href="#">Lancement d'une série de podcasts</a></h3>
+            <span class="news-category">Audio</span>
+          </div>
+        </div>
+        <div class="text-center"><a href="#" class="btn-outline">Voir toutes les actus</a></div>
+      </div>
+    </section>
+
+    <!-- Projets MERIZON MEDIA -->
+    <section id="projets" class="section">
+      <div class="container">
+        <h2 class="section-title">Nos projets</h2>
+        <div class="cards-grid">
+          <div class="card">
+            <img src="https://via.placeholder.com/400x250/9b59b6/ffffff?text=Podcast" alt="Podcast">
+            <div class="card-content">
+              <h3>MERIZON Podcast</h3>
+              <p>Des entretiens avec celles et ceux qui font l'actualité.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://via.placeholder.com/400x250/1abc9c/ffffff?text=Vidéo" alt="Vidéo">
+            <div class="card-content">
+              <h3>Série documentaire</h3>
+              <p>Plongée au cœur des quartiers populaires.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://via.placeholder.com/400x250/e67e22/ffffff?text=Social" alt="Social">
+            <div class="card-content">
+              <h3>Éducation aux médias</h3>
+              <p>Ateliers dans les écoles et universités.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opinion / Éditorial -->
+    <section id="opinion" class="section bg-opinion">
+      <div class="container">
+        <h2 class="section-title">Opinion</h2>
+        <div class="opinion-block">
+          <img src="https://via.placeholder.com/150/ffffff/2c3e50?text=Auteur" alt="Auteur" class="opinion-author">
+          <blockquote>
+            <p>« Le journalisme ne peut pas être un simple commerce. Il doit être un acte de résistance et de construction collective. »</p>
+            <cite>— Marceline Dorival, rédactrice en chef</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Communauté -->
+    <section id="communaute" class="section">
+      <div class="container">
+        <h2 class="section-title">Ils nous soutiennent</h2>
+        <div class="testimonials">
+          <div class="testimonial">
+            <p>"MERIZON MEDIA, c'est la voix de notre génération. Chaque article résonne avec nos préoccupations."</p>
+            <span class="testimonial-author">– Jean, lecteur</span>
+          </div>
+          <div class="testimonial">
+            <p>"Un média qui ose, qui questionne, et qui rassemble. Bravo pour le travail."</p>
+            <span class="testimonial-author">– Marie, abonnée</span>
+          </div>
+        </div>
+        <div class="social-wall">
+          <p>Suivez-nous :</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-threads"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contactez-nous</h2>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> contact@merizonmedia.ht</p>
+            <p><i class="fas fa-phone-alt"></i> +509 1234 5678</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp : +509 9876 5432</p>
+          </div>
+          <form class="contact-form">
+            <input type="text" placeholder="Nom" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Sujet">
+            <textarea rows="4" placeholder="Message" required></textarea>
+            <button type="submit" class="btn">Envoyer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-container">
+      <div class="footer-logo">MERIZON MEDIA</div>
+      <p class="footer-description">Média digital indépendant, au service de la vérité et de la créativité.</p>
+      <div class="footer-links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Publicité</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fab fa-threads"></i></a>
+      </div>
+      <p class="copyright">&copy; 2025 MERIZON MEDIA. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

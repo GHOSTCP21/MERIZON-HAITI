@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ projet.nom }}{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h2 class="text-3xl font-bold">{{ projet.nom }}</h2>
+    <p class="text-gray-400 mt-2">{{ projet.description or "Aucune description" }}</p>
+</div>
+
+<h3 class="text-2xl font-semibold mb-4">Tâches</h3>
+<div class="bg-gray-800 p-6 rounded-lg border border-gray-700 mb-8">
+    <form method="post" action="/projets/{{ projet.id }}/tache" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" name="titre" placeholder="Titre de la tâche" required
+               class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white">
+        <input type="text" name="description" placeholder="Description (optionnel)"
+               class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white">
+        <select name="assigne_a" class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+            <option value="">Non assigné</option>
+        </select>
+        <input type="date" name="date_echeance" class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+        <button type="submit" class="md:col-span-2 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">Ajouter la tâche</button>
+    </form>
+</div>
+
+<div class="space-y-4">
+    {% for tache in taches %}
+    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+        <div class="flex justify-between items-start">
+            <div>
+                <h4 class="text-xl font-semibold">{{ tache.titre }}</h4>
+                <p class="text-gray-400">{{ tache.description or "" }}</p>
+                {% if tache.assigne_a %}
+                <p class="text-sm text-gray-500">Assigné à utilisateur {{ tache.assigne_a }}</p>
+                {% endif %}
+                {% if tache.date_echeance %}
+                <p class="text-sm text-gray-500">Échéance: {{ tache.date_echeance.strftime('%d/%m/%Y') }}</p>
+                {% endif %}
+            </div>
+            <form method="post" action="/projets/tache/{{ tache.id }}/statut">
+                <select name="statut" onchange="this.form.submit()" class="bg-gray-700 border border-gray-600 rounded px-2 py-1 text-sm">
+                    <option value="à faire" {% if tache.statut == 'à faire' %}selected{% endif %}>À faire</option>
+                    <option value="en cours" {% if tache.statut == 'en cours' %}selected{% endif %}>En cours</option>
+                    <option value="terminé" {% if tache.statut == 'terminé' %}selected{% endif %}>Terminé</option>
+                </select>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-gray-400">Aucune tâche pour ce projet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+<div class="mb-8 flex justify-between items-center">
+    <div>
+        <h2 class="text-3xl font-bold">{{ projet.nom }}</h2>
+        <p class="text-gray-400 mt-2">{{ projet.description or "Aucune description" }}</p>
+    </div>
+    {% if user.id == projet.createur_id or user.role == 'admin' %}
+    <form method="post" action="/projets/delete/{{ projet.id }}" onsubmit="return confirm('Supprimer définitivement ce projet et toutes ses tâches ?');">
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">
+            Supprimer le projet
+        </button>
+    </form>
+    {% endif %}
+</div>

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <h2 class="text-3xl font-bold">Gestion des utilisateurs</h2>
+    <div class="space-x-2">
+        <a href="/notifications/admin/send" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">
+            Envoyer une notification
+        </a>
+        <form method="post" action="/admin/backup" class="inline">
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition">
+                Sauvegarder maintenant
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if request.query_params.get('backup_success') %}
+<div class="bg-green-900 border border-green-700 text-green-200 px-4 py-3 rounded mb-4">
+    Sauvegarde effectuée avec succès.
+</div>
+{% endif %}
+
+<div class="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-gray-700">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Nom</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Email</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Organisation</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Rôle</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Statut</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-700">
+            {% for u in users %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">{{ u.name }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ u.email }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ u.organisation }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 py-1 rounded text-xs 
+                        {% if u.role == 'admin' %}bg-red-900 text-red-200
+                        {% elif u.role == 'staff' %}bg-yellow-900 text-yellow-200
+                        {% else %}bg-blue-900 text-blue-200{% endif %}">
+                        {{ u.role }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    {% if u.active %}
+                        <span class="text-green-400">Actif</span>
+                    {% else %}
+                        <span class="text-red-400">Désactivé</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap space-x-2">
+                    {% if u.id != current_user.id %}
+                    <form method="post" action="/admin/toggle/{{ u.id }}" class="inline">
+                        <button type="submit" class="text-sm bg-yellow-600 hover:bg-yellow-700 text-white py-1 px-3 rounded">
+                            {% if u.active %}Désactiver{% else %}Activer{% endif %}
+                        </button>
+                    </form>
+                    <form method="post" action="/admin/promote/{{ u.id }}" class="inline">
+                        <button type="submit" class="text-sm bg-purple-600 hover:bg-purple-700 text-white py-1 px-3 rounded">
+                            {% if u.role == 'admin' %}Rétrograder{% else %}Promouvoir admin{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

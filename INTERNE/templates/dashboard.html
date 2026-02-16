@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-8">Bienvenue, {{ user.name }} !</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- première carte -->
+    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+        <h3 class="text-xl font-semibold mb-4 text-blue-400">Vos informations</h3>
+        <p><span class="text-gray-400">Email :</span> {{ user.email }}</p>
+        <p><span class="text-gray-400">Organisation :</span> {{ user.organisation }}</p>
+        <p><span class="text-gray-400">Rôle :</span> 
+            <span class="px-2 py-1 rounded text-xs 
+                {% if user.role == 'admin' %}bg-red-900 text-red-200
+                {% elif user.role == 'staff' %}bg-yellow-900 text-yellow-200
+                {% else %}bg-blue-900 text-blue-200{% endif %}">
+                {{ user.role }}
+            </span>
+        </p>
+    </div>
+    <!-- deuxième carte -->
+    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+        <h3 class="text-xl font-semibold mb-4 text-blue-400">Activité</h3>
+        <p><span class="text-gray-400">Compte créé le :</span> {{ user.created_at.strftime('%d/%m/%Y') }}</p>
+        <p><span class="text-gray-400">Dernière connexion :</span> 
+            {% if user.last_login %}
+                {{ user.last_login.strftime('%d/%m/%Y %H:%M') }}
+            {% else %}
+                Première connexion
+            {% endif %}
+        </p>
+        <p><span class="text-gray-400">Statut :</span> 
+            {% if user.active %}
+                <span class="text-green-400">Actif</span>
+            {% else %}
+                <span class="text-red-400">Désactivé</span>
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endblock %}
